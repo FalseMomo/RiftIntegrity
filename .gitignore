@@ -1,0 +1,28 @@
+# environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# dbt
+target/
+dbt_packages/
+logs/
+
+# Local data
+data/raw/
+*.sqlite
+*.db
+
+* IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
