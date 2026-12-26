@@ -1,50 +1,41 @@
-\# RiftIntegrity
+# RiftIntegrity
 
+RiftIntegrity is a League of Legends data engineering project focused on **data quality, pipeline reliability, and trustworthy player analytics**.
 
+## Objective
 
-RiftIntegrity is a League of Legends data engineering project
+Investigate how ingestion and transformation failures can distort League of Legends match statistics, and implement automated checks to detect these issues.
 
-focused on data quality, pipeline reliability, and trustworthy
+The project aims to answer a central question:
 
-player analytics.
+**How can we ensure League of Legends match analytics remain trustworthy when the underlying data pipeline experiences failures?**
 
+## Technology Stack
 
+- **Python** — API integration and data ingestion
+- **Riot Games API** — Source of real League of Legends match data
+- **PostgreSQL** — Raw data storage and relational database
+- **dbt Core** — SQL transformations and data-quality testing
+- **Docker Compose** — Reproducible local infrastructure
+- **pytest** — Automated Python testing
+- **GitHub Actions** — Continuous integration
 
-\## Objective
+## Planned Features
 
+- Retrieve real League of Legends match data through Riot's API.
+- Preserve raw match data and ingestion metadata.
+- Transform raw JSON into analytics-ready relational models.
+- Validate data completeness, uniqueness, consistency, and freshness.
+- Simulate realistic pipeline failures, including duplicate and missing records.
+- Measure how data-quality issues affect player statistics.
+- Demonstrate failure detection and recovery.
 
+## Project Status
 
-Investigate how ingestion and transformation failures can
+**Under development.**
 
-distort League of Legends match statistics, and implement
+RiftIntegrity is being developed as a personal data engineering portfolio project. Implementation details, architecture documentation, and testing results will be added as development progresses.
 
-automated checks to detect these issues.
+## Disclaimer
 
-
-
-\## Technology Stack
-
-
-
-\- Python
-
-\- Riot Games API
-
-\- PostgreSQL
-
-\- dbt Core
-
-\- Docker Compose
-
-\- pytest
-
-\- GitHub Actions
-
-
-
-\## Status
-
-
-
-Under development.
-
+RiftIntegrity is an independent educational project and is not affiliated with or endorsed by Riot Games.
