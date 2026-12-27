@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS raw_matches (
+	match_id TEXT PRIMARY KEY, 
+	payload JSONB NOT NULL,
+	ingested_at TIMESTAPMTZ NOT NULL DEFAULT NOW(),
+	source TEXT NOT NULL DEFAULT 'riot_api'
+);
