@@ -1,5 +1,7 @@
 import os
 import requests
+import json
+import psycopg
 from dotenv import load_dotenv
 
 # loads environment variables from .env
@@ -50,7 +52,7 @@ match_url = (
 match_response = requests.get(
     match_url,
     headers={"X-Riot-Token": api_key},
-    params={"start": 0, "count": 5}, # using 5 here to start, this is "x"
+    params={"start": 0, "count": 10}, 
     timeout=15,
 )
 
@@ -70,26 +72,66 @@ for match_id in match_ids:
 if not match_ids:
     raise RuntimeError("No matches found for this player!")
 
-match_id = match_ids[0]
+# match_id = match_ids[0]
 
-details_url = (
-    "https://americas.api.riotgames.com"
-    f"/lol/match/v5/matches/{match_id}"
-)
+# details_url = (
+#     "https://americas.api.riotgames.com"
+#     f"/lol/match/v5/matches/{match_id}"
+# )
 
-details_response = requests.get(
-    details_url,
-    headers = {"X-Riot-Token": api_key},
-    timeout = 15
-)
+# details_response = requests.get(
+#     details_url,
+#     headers = {"X-Riot-Token": api_key},
+#     timeout = 15
+# )
 
-details_response.raise_for_status()
+# details_response.raise_for_status()
 
-match_data = details_response.json()
+# match_data = details_response.json()
 
-# print select match fields
-print("\nMatch details:")
-print("Match ID:", match_data["metadata"]["matchId"])
-print("Game mode:", match_data["info"]["gameMode"])
-print("Duration:", match_data["info"]["gameDuration"])
-print("Participants:", len(match_data["info"]["participants"]))
+# # print select match fields
+# print("\nMatch details:")
+# print("Match ID:", match_data["metadata"]["matchId"])
+# print("Game mode:", match_data["info"]["gameMode"])
+# print("Duration:", match_data["info"]["gameDuration"])
+# print("Participants:", len(match_data["info"]["participants"]))
+
+# connect to postgres database
+with psycopg.connect(
+    host = os.getenv("POSTGRES_HOST"),
+    port = os.getenv("POSTGRES_PORT"),
+    dbname = os.getenv("POSTGRES_DB"),
+    user = os.getenv("POSTGRES_USER"),
+    password = os.getenv("POSTGRES_PASSWORD")
+) as conn:
+
+    for match_id in match_ids:
+        details_url = (
+            "https://americas.api.riotgames.com"
+            f"/lol/match/v5/matches/{match_id}"
+        )
+
+        response = requests.get(
+            details_url, 
+            headers = {"X-Riot-Token": api_key},
+            timeout = 15,
+        )
+
+        response.raise_for_status()
+
+        match_data = response.json()
+
+        # insert match
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                INSERT INTO raw_matches (match_id, payload)
+                VALUES (%s, %s::jsonb)
+                ON CONFLICT (match_id) DO NOTHING
+                """,
+                (match_id, json.dumps(match_data)),
+            )
+
+            print(f"{match_id}: {cur.rowcount} row(s) inserted.")
+
+
